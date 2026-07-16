@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking Application | Book Bus Tickets Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fas fa-bus-alt"></i> Antigravity Express
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="buses.html"><i class="fas fa-bus"></i> Search Buses</a></li>
+            <li><a href="routes.html"><i class="fas fa-route"></i> Routes</a></li>
+            <li><a href="history.html"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+            <li><a href="passenger_dashboard.html"><i class="fas fa-user-circle"></i> Dashboard</a></li>
+            <li><a href="admin_dashboard.html"><i class="fas fa-user-shield"></i> Admin Panel</a></li>
+            <li id="nav-user-display" class="user-badge"></li>
+            <li id="nav-auth-link"></li>
+        </ul>
+    </nav>
+
+    <!-- Hero & Bus Search Box -->
+    <main class="container">
+        <section class="hero">
+            <h1>India's Premier Online Bus Ticket Booking</h1>
+            <p>Search over 10,000+ luxury AC sleeper, seater, and Volvo routes at guaranteed lowest fares with instant cancellation & instant refunds.</p>
+
+            <div class="search-card">
+                <form id="search-bus-form" class="search-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt text-primary" style="color:var(--primary);"></i> Source City</label>
+                        <select id="source" class="form-control" required>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-location-crosshairs text-primary" style="color:var(--primary);"></i> Destination City</label>
+                        <select id="destination" class="form-control" required>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Pune">Pune</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="far fa-calendar-alt text-primary" style="color:var(--primary);"></i> Journey Date</label>
+                        <input type="date" id="journey-date" class="form-control" value="2026-08-15" required>
+                    </div>
+                    <button type="submit" class="btn btn-accent" style="height:50px; font-size:1rem;">
+                        <i class="fas fa-search"></i> Search Buses
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Offers Banner -->
+        <section style="margin: 2.5rem 0 3.5rem;">
+            <div class="section-title">
+                <h2><i class="fas fa-gift" style="color:var(--accent);"></i> Exclusive Travel Offers</h2>
+            </div>
+            <div class="grid-cards">
+                <div class="card">
+                    <span class="offer-badge">SAVE 20%</span>
+                    <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--text-primary);">FIRSTBUS</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:1.25rem; font-size:0.95rem;">Get up to ₹250 instant cashback on your first luxury AC bus booking!</p>
+                    <button class="btn btn-secondary btn-sm" onclick="showToast('Coupon FIRSTBUS Applied!', 'success')">Use Code FIRSTBUS</button>
+                </div>
+                <div class="card">
+                    <span class="offer-badge">UPI DISCOUNT</span>
+                    <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--text-primary);">UPI Instant Pay</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:1.25rem; font-size:0.95rem;">Zero convenience fee on all Google Pay, PhonePe, and Paytm transactions.</p>
+                    <button class="btn btn-secondary btn-sm" onclick="showToast('UPI offer active on checkout', 'success')">Learn More</button>
+                </div>
+                <div class="card">
+                    <span class="offer-badge">FLEXI CANCEL</span>
+                    <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--text-primary);">Free Cancellation</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:1.25rem; font-size:0.95rem;">Instant 100% full refund on ticket cancellations up to 6 hours prior to departure.</p>
+                    <button class="btn btn-secondary btn-sm" onclick="showToast('Assured Cancellation active', 'success')">View Policy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Routes -->
+        <section style="margin-bottom: 3.5rem;">
+            <div class="section-title">
+                <h2><i class="fas fa-fire" style="color:var(--accent);"></i> Popular Bus Routes</h2>
+                <a href="routes.html" class="btn btn-secondary btn-sm">View All Routes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div id="popular-routes-grid" class="grid-cards">
+                <!-- Loaded dynamically by script.js -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

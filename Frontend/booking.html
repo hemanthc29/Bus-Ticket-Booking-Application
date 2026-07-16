@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection & Booking | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="buses.html"><i class="fas fa-bus"></i> Search Buses</a></li>
+            <li><a href="history.html"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+            <li id="nav-user-display" class="user-badge"></li>
+            <li id="nav-auth-link"></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Bus Summary Card Header -->
+        <div class="card" style="margin-bottom:2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
+                <div>
+                    <h2 id="booking-bus-name" style="font-family:var(--font-heading); font-size:1.8rem; color:var(--text-primary);">Orange Travels</h2>
+                    <p style="color:var(--text-secondary); font-size:1.1rem; font-weight:600; margin-top:0.25rem;">
+                        <span id="booking-route-title" style="color:var(--primary-dark);">Hyderabad → Bangalore</span>
+                    </p>
+                    <div style="margin-top:0.6rem;">
+                        <span id="booking-bus-type" class="bus-type-tag">AC Sleeper</span>
+                    </div>
+                </div>
+                <div style="text-align:right;">
+                    <span style="font-size:0.9rem; font-weight:700; color:var(--text-muted); uppercase; letter-spacing:0.5px;">Fare Per Seat</span>
+                    <div id="booking-fare-per-seat" class="fare-amount">₹1200</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-with-sidebar" style="grid-template-columns: 1fr 360px;">
+            <!-- Interactive Seat Grid Selection -->
+            <section class="card" style="text-align:center;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:1.75rem; display:flex; align-items:center; justify-content:center; gap:0.6rem;">
+                    <i class="fas fa-couch" style="color:var(--primary);"></i> Select Your Bus Seat(s)
+                </h3>
+
+                <div class="seat-container">
+                    <div class="driver-steering">
+                        <i class="fas fa-dharmachakra" title="Driver Cabin"></i>
+                    </div>
+
+                    <div id="seat-grid-container" class="seat-grid">
+                        <!-- Loaded dynamically by script.js -->
+                    </div>
+
+                    <div class="seat-legend">
+                        <div class="legend-item"><div class="legend-box" style="background:#f8fafc; border:2px solid #cbd5e1;"></div> Available</div>
+                        <div class="legend-item"><div class="legend-box" style="background:var(--primary);"></div> Selected</div>
+                        <div class="legend-item"><div class="legend-box" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.4);"></div> Booked</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ticket Pricing Summary Panel -->
+            <aside class="card" style="height:fit-content;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.6rem;">
+                    <i class="fas fa-clipboard-list" style="color:var(--primary);"></i> Reservation Summary
+                </h3>
+
+                <div style="display:flex; flex-direction:column; gap:1.25rem; border-bottom:1px solid var(--card-border); padding-bottom:1.5rem; margin-bottom:1.5rem;">
+                    <div>
+                        <span style="color:var(--text-muted); font-size:0.85rem; font-weight:700; text-transform:uppercase;">Selected Seat(s)</span>
+                        <div id="selected-seats-display" style="font-weight:800; color:var(--primary-dark); font-size:1.25rem; margin-top:0.25rem;">None</div>
+                    </div>
+                    <div>
+                        <span style="color:var(--text-muted); font-size:0.85rem; font-weight:700; text-transform:uppercase;">Total Payable Amount</span>
+                        <div id="total-amount-display" class="fare-amount" style="margin-top:0.25rem;">₹0</div>
+                    </div>
+                </div>
+
+                <button id="confirm-booking-btn" class="btn btn-primary" style="width:100%; height:50px; font-size:1.05rem; border-radius:12px;">
+                    Proceed to Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Registration | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" style="display:flex; justify-content:center; align-items:center; min-height:85vh; padding:2.5rem 1rem;">
+        <div class="card" style="width:100%; max-width:580px; padding:2.5rem;">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <i class="fas fa-user-plus" style="font-size:3.2rem; color:var(--primary); margin-bottom:0.75rem;"></i>
+                <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Passenger Registration</h2>
+                <p style="color:var(--text-secondary); font-size:0.92rem;">Create your passenger profile to book and manage tickets</p>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group" style="margin-bottom:1.15rem;">
+                    <label>Full Name</label>
+                    <input type="text" id="full_name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.15rem; margin-bottom:1.15rem;">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="rahul@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="phone" class="form-control" placeholder="9876543210" required>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.15rem; margin-bottom:1.15rem;">
+                    <div class="form-group">
+                        <label>Gender Option</label>
+                        <select id="gender" class="form-control">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.75rem;">
+                    <label>Residential Address / City</label>
+                    <textarea id="address" class="form-control" rows="2" placeholder="Hyderabad, Telangana" required style="padding-top:0.8rem;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; height:50px; font-size:1rem; border-radius:12px;">
+                    <i class="fas fa-check-circle"></i> Create Passenger Account
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:1.5rem; font-size:0.92rem; color:var(--text-secondary); font-weight:600;">
+                Already registered? <a href="login.html" style="color:var(--primary); font-weight:700;">Login to Your Account</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-tab-btn.active {
+            background: var(--primary) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express (Admin)</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-globe"></i> Passenger View</a></li>
+            <li><a href="admin_dashboard.html" class="active"><i class="fas fa-user-shield"></i> Admin Panel</a></li>
+            <li id="nav-user-display" class="user-badge"></li>
+            <li id="nav-auth-link"></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+            <div>
+                <h2 style="font-family:var(--font-heading); font-size:2rem;">Admin Control Center 🛠️</h2>
+                <p style="color:var(--text-secondary); font-size:1.05rem;">Manage Passengers, Bus Fleets, Route Schedules, Bookings, and Payments</p>
+            </div>
+        </div>
+
+        <!-- Module Navigation Tabs -->
+        <div style="display:flex; gap:0.75rem; margin-bottom:1.75rem; overflow-x:auto; padding-bottom:0.5rem;">
+            <button class="btn btn-secondary admin-tab-btn active" data-tab="tab-passengers"><i class="fas fa-users"></i> Passengers</button>
+            <button class="btn btn-secondary admin-tab-btn" data-tab="tab-buses"><i class="fas fa-bus"></i> Buses</button>
+            <button class="btn btn-secondary admin-tab-btn" data-tab="tab-routes"><i class="fas fa-route"></i> Routes</button>
+            <button class="btn btn-secondary admin-tab-btn" data-tab="tab-bookings"><i class="fas fa-ticket-alt"></i> Bookings</button>
+            <button class="btn btn-secondary admin-tab-btn" data-tab="tab-payments"><i class="fas fa-credit-card"></i> Payments</button>
+        </div>
+
+        <!-- TAB 1: PASSENGERS -->
+        <section id="tab-passengers" class="admin-tab-content card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem;"><i class="fas fa-users text-primary" style="color:var(--primary);"></i> Registered Passengers</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAddPassengerModal()"><i class="fas fa-plus"></i> Add Passenger</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-passengers-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 2: BUSES -->
+        <section id="tab-buses" class="admin-tab-content card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem;"><i class="fas fa-bus text-primary" style="color:var(--primary);"></i> Bus Fleet Inventory</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAddBusModal()"><i class="fas fa-plus"></i> Add New Bus</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Bus Number</th>
+                            <th>Type</th>
+                            <th>Seats</th>
+                            <th>Operator</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-buses-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 3: ROUTES -->
+        <section id="tab-routes" class="admin-tab-content card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem;"><i class="fas fa-route text-primary" style="color:var(--primary);"></i> Route Schedules</h3>
+                <button class="btn btn-primary btn-sm" onclick="openAddRouteModal()"><i class="fas fa-plus"></i> Add New Route</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Route (Source → Dest)</th>
+                            <th>Timings</th>
+                            <th>Fare</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-routes-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 4: BOOKINGS -->
+        <section id="tab-bookings" class="admin-tab-content card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem;"><i class="fas fa-ticket-alt text-primary" style="color:var(--primary);"></i> Ticket Bookings</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Bus Service</th>
+                            <th>Route</th>
+                            <th>Journey Details</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bookings-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 5: PAYMENTS -->
+        <section id="tab-payments" class="admin-tab-content card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                <h3 style="font-family:var(--font-heading); font-size:1.4rem;"><i class="fas fa-credit-card text-primary" style="color:var(--primary);"></i> Payment Transactions</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Pay ID</th>
+                            <th>Booking ID</th>
+                            <th>Passenger</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Status</th>
+                            <th>Transaction ID</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-payments-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL FOR ADD/EDIT -->
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Admin Action</h2>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function closeModal() {
+            document.getElementById('admin-modal').classList.remove('active');
+        }
+
+        function openAddPassengerModal() {
+            document.getElementById('modal-title').innerText = 'Add New Passenger';
+            document.getElementById('modal-body').innerHTML = `
+                <form id="modal-form" onsubmit="handleModalSubmit(event, '/passengers/add/', 'POST')">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Passenger ID</label>
+                        <input type="number" id="m_id" class="form-control" value="${Math.floor(100 + Math.random()*900)}" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Full Name</label>
+                        <input type="text" id="m_name" class="form-control" placeholder="e.g. Vikram Verma" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Email Address</label>
+                        <input type="email" id="m_email" class="form-control" placeholder="vikram@gmail.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Phone Number</label>
+                        <input type="text" id="m_phone" class="form-control" placeholder="9876543210" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Gender Option</label>
+                        <select id="m_gender" class="form-control">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1.5rem;">
+                        <label>Address</label>
+                        <input type="text" id="m_address" class="form-control" placeholder="City / State" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Passenger Record</button>
+                </form>
+            `;
+            document.getElementById('admin-modal').classList.add('active');
+        }
+
+        function openAddBusModal() {
+            document.getElementById('modal-title').innerText = 'Add New Bus';
+            document.getElementById('modal-body').innerHTML = `
+                <form id="modal-form" onsubmit="handleModalSubmitBus(event, '/buses/add/', 'POST')">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Bus ID</label>
+                        <input type="number" id="mb_id" class="form-control" value="${Math.floor(200 + Math.random()*900)}" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Bus Name</label>
+                        <input type="text" id="mb_name" class="form-control" placeholder="e.g. Greenline Travels" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Bus Registration Number</label>
+                        <input type="text" id="mb_number" class="form-control" placeholder="KA01AB1234" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Bus Type Option</label>
+                        <select id="mb_type" class="form-control">
+                            <option value="AC Sleeper">AC Sleeper</option>
+                            <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                            <option value="AC Seater">AC Seater</option>
+                            <option value="Non-AC Seater">Non-AC Seater</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Total Seats</label>
+                        <input type="number" id="mb_seats" class="form-control" value="40" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1.5rem;">
+                        <label>Operator Name</label>
+                        <input type="text" id="mb_operator" class="form-control" placeholder="Operator Entity" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Bus Fleet</button>
+                </form>
+            `;
+            document.getElementById('admin-modal').classList.add('active');
+        }
+
+        function openAddRouteModal() {
+            document.getElementById('modal-title').innerText = 'Add New Route';
+            document.getElementById('modal-body').innerHTML = `
+                <form id="modal-form" onsubmit="handleModalSubmitRoute(event, '/routes/add/', 'POST')">
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Route ID</label>
+                        <input type="number" id="mr_id" class="form-control" value="${Math.floor(300 + Math.random()*900)}" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Bus Service Name</label>
+                        <input type="text" id="mr_bus" class="form-control" value="Orange Travels" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Source City</label>
+                        <input type="text" id="mr_src" class="form-control" placeholder="e.g. Hyderabad" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <label>Destination City</label>
+                        <input type="text" id="mr_dest" class="form-control" placeholder="e.g. Bangalore" required>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+                        <div class="form-group">
+                            <label>Departure Time</label>
+                            <input type="text" id="mr_dep" class="form-control" placeholder="21:00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Arrival Time</label>
+                            <input type="text" id="mr_arr" class="form-control" placeholder="06:00" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:1.5rem;">
+                        <label>Fare Amount (₹)</label>
+                        <input type="number" id="mr_fare" class="form-control" value="1200" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Save Route Schedule</button>
+                </form>
+            `;
+            document.getElementById('admin-modal').classList.add('active');
+        }
+
+        async function handleModalSubmit(e, endpoint, method) {
+            e.preventDefault();
+            const body = {
+                passenger_id: document.getElementById('m_id').value,
+                full_name: document.getElementById('m_name').value,
+                email: document.getElementById('m_email').value,
+                phone: document.getElementById('m_phone').value,
+                gender: document.getElementById('m_gender').value,
+                address: document.getElementById('m_address').value,
+                password: 'password123'
+            };
+            await apiCall(endpoint, method, body);
+            closeModal();
+            showToast('Passenger saved', 'success');
+            loadAdminAllModules();
+        }
+
+        async function handleModalSubmitBus(e, endpoint, method) {
+            e.preventDefault();
+            const body = {
+                bus_id: document.getElementById('mb_id').value,
+                bus_name: document.getElementById('mb_name').value,
+                bus_number: document.getElementById('mb_number').value,
+                bus_type: document.getElementById('mb_type').value,
+                total_seats: document.getElementById('mb_seats').value,
+                operator_name: document.getElementById('mb_operator').value
+            };
+            await apiCall(endpoint, method, body);
+            closeModal();
+            showToast('Bus saved', 'success');
+            loadAdminAllModules();
+        }
+
+        async function handleModalSubmitRoute(e, endpoint, method) {
+            e.preventDefault();
+            const body = {
+                route_id: document.getElementById('mr_id').value,
+                bus_name: document.getElementById('mr_bus').value,
+                source: document.getElementById('mr_src').value,
+                destination: document.getElementById('mr_dest').value,
+                departure_time: document.getElementById('mr_dep').value,
+                arrival_time: document.getElementById('mr_arr').value,
+                fare: document.getElementById('mr_fare').value
+            };
+            await apiCall(endpoint, method, body);
+            closeModal();
+            showToast('Route saved', 'success');
+            loadAdminAllModules();
+        }
+    </script>
+</body>
+</html>

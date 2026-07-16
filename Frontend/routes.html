@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routes & Schedules | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="buses.html"><i class="fas fa-bus"></i> Search Buses</a></li>
+            <li><a href="routes.html" class="active"><i class="fas fa-route"></i> Routes</a></li>
+            <li><a href="history.html"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+            <li><a href="passenger_dashboard.html"><i class="fas fa-user-circle"></i> Dashboard</a></li>
+            <li id="nav-user-display" class="user-badge"></li>
+            <li id="nav-auth-link"></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="section-title">
+            <h2><i class="fas fa-map-marked-alt text-primary" style="color:var(--primary);"></i> Available Route & Travel Schedules</h2>
+        </div>
+
+        <div id="routes-list-grid" class="grid-cards">
+            <!-- Loaded dynamically by script.js -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

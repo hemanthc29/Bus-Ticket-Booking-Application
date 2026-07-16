@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Dashboard | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="buses.html"><i class="fas fa-bus"></i> Search Buses</a></li>
+            <li><a href="history.html"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+            <li><a href="passenger_dashboard.html" class="active"><i class="fas fa-user-circle"></i> Dashboard</a></li>
+            <li id="nav-user-display" class="user-badge"></li>
+            <li id="nav-auth-link"></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div style="margin-bottom:2rem;">
+            <h2 style="font-family:var(--font-heading); font-size:2rem;">Welcome Back, <span id="dash-passenger-name" style="color:var(--primary);">Rahul Sharma</span> 👋</h2>
+            <p style="color:var(--text-secondary); font-size:1.05rem;">Overview of your bus journeys, reservations, and trip metrics.</p>
+        </div>
+
+        <!-- Metric Stat Cards Alignment -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-ticket-alt"></i></div>
+                <div>
+                    <div id="dash-total-bookings" class="stat-val">0</div>
+                    <div class="stat-lbl">Total Bookings</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(16,185,129,0.1); color:var(--emerald);"><i class="fas fa-bus"></i></div>
+                <div>
+                    <div id="dash-upcoming-trips" class="stat-val">0</div>
+                    <div class="stat-lbl">Upcoming Trips</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(2,132,199,0.1); color:var(--primary);"><i class="fas fa-check-circle"></i></div>
+                <div>
+                    <div id="dash-completed-trips" class="stat-val">0</div>
+                    <div class="stat-lbl">Completed Trips</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:rgba(239,68,68,0.1); color:var(--rose);"><i class="fas fa-ban"></i></div>
+                <div>
+                    <div id="dash-cancelled-tickets" class="stat-val">0</div>
+                    <div class="stat-lbl">Cancelled Tickets</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Trips Table Alignment -->
+        <section class="card">
+            <h3 style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.6rem;">
+                <i class="fas fa-list-ul" style="color:var(--primary);"></i> Recent Travel Activity
+            </h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Bus Service</th>
+                            <th>Route</th>
+                            <th>Journey Date</th>
+                            <th>Seat Number</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dash-recent-trips-tbody">
+                        <!-- Loaded dynamically by script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

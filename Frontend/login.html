@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Sign In | Bus Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand"><i class="fas fa-bus-alt"></i> Antigravity Express</a>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="register.html"><i class="fas fa-user-plus"></i> Register</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" style="display:flex; justify-content:center; align-items:center; min-height:80vh;">
+        <div class="card" style="width:100%; max-width:460px; padding:2.5rem;">
+            <div style="text-align:center; margin-bottom:2rem;">
+                <i class="fas fa-user-circle" style="font-size:3.2rem; color:var(--primary); margin-bottom:0.75rem;"></i>
+                <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Account Sign In</h2>
+                <p style="color:var(--text-secondary); font-size:0.92rem;">Sign in as Passenger or System Administrator</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                    <label>Select User Role</label>
+                    <select id="role-select" class="form-control">
+                        <option value="passenger">Passenger Account</option>
+                        <option value="admin">Administrator Portal</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.25rem;">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="rahul@gmail.com" value="rahul@gmail.com" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:1.75rem;">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" value="rahul123" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%; height:50px; font-size:1rem; border-radius:12px;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In to Account
+                </button>
+            </form>
+
+            <div style="text-align:center; margin-top:1.5rem; font-size:0.92rem; color:var(--text-secondary); font-weight:600;">
+                Don't have a passenger account? <a href="register.html" style="color:var(--primary); font-weight:700;">Register Here</a>
+            </div>
+            
+            <div style="margin-top:1.5rem; background:rgba(2,132,199,0.06); border:1px solid rgba(2,132,199,0.2); padding:0.9rem 1.1rem; border-radius:10px; font-size:0.85rem; color:var(--text-secondary); line-height:1.5;">
+                <strong style="color:var(--primary-dark);">Sample Demo Login Credentials:</strong><br>
+                Passenger: <code>rahul@gmail.com</code> / <code>rahul123</code><br>
+                Administrator: <code>admin@bus.com</code> / <code>admin123</code>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Antigravity Bus Ticket Booking Application.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
